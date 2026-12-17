@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff0f4">
+<title>ဦးနဲ့မီး ❤️</title>
+<style>
+:root{--pink:#d85c83;--deep:#8f3456;--cream:#fff8f3;--ink:#49343d}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#fff0f4,#fff9f1);color:var(--ink);font-family:system-ui,"Noto Sans Myanmar",sans-serif}
+header{text-align:center;padding:34px 18px 24px;background:radial-gradient(circle at top,#ffe0e9,transparent 70%)}
+h1{font-size:clamp(32px,8vw,48px);margin:0;color:var(--deep)}header p{margin:8px 0 0;color:#875d6d}
+main{max-width:760px;margin:auto;padding:14px}
+nav{display:flex;gap:8px;overflow:auto;padding:8px 0 14px}
+nav button,.action{border:0;border-radius:999px;padding:10px 15px;background:#fff;color:var(--deep);font:inherit;white-space:nowrap;box-shadow:0 2px 10px #8f345610}
+nav button.active,.primary{background:var(--pink);color:white}
+.search{width:100%;padding:13px 16px;border:1px solid #f0c8d5;border-radius:14px;font:inherit;background:#fff;outline:none}
+.card{background:#fff;border:1px solid #f7dce5;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 6px 22px #8f34560b}
+.tag{font-size:12px;color:var(--pink);font-weight:700}.card h2{font-size:19px;margin:7px 0}.words{white-space:pre-line;line-height:2;font-size:16px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.action{cursor:pointer}.empty{text-align:center;padding:30px;color:#956d7b}
+footer{text-align:center;padding:28px 12px;color:#9a7885;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>ဦးနဲ့မီး ❤️</h1><p>ရင်ထဲက စကားလုံးလေးတွေကို မျှဝေရာနေရာ</p></header>
+<main>
+<input id="search" class="search" placeholder="ကဗျာ၊ အချစ်စာသား ရှာရန်..." aria-label="စာသားရှာရန်">
+<nav id="tabs">
+<button class="active" data-cat="အားလုံး">အားလုံး</button>
+<button data-cat="အချစ်စာသား">❤️ အချစ်စာသား</button>
+<button data-cat="အလွမ်းကဗျာ">🥀 အလွမ်းကဗျာ</button>
+<button data-cat="မေတ္တာစာ">💌 မေတ္တာစာ</button>
+<button data-cat="သိမ်းထားသည်">⭐ သိမ်းထားသည်</button>
+</nav>
+<section id="list"></section>
+</main>
+<footer>ဦးနဲ့မီး ❤️ · ခံစားချက်တိုင်းအတွက် စာသားလေးများ</footer>
+<script>
+const entries=[
+{cat:"အချစ်စာသား",title:"မင်းရှိနေခြင်း",body:"တစ်နေ့တာ ဘယ်လောက်ပင်ပန်းခဲ့ပါစေ\nမင်းကို သတိရလိုက်တဲ့အခါ\nစိတ်ထဲမှာ နွေးထွေးမှုလေးတစ်ခု ဖြစ်လာတယ်။\nအချစ်ဆိုတာ အနားမှာရှိနေရုံမဟုတ်ဘဲ\nနှလုံးသားထဲမှာ တန်ဖိုးထားပေးနေခြင်းပါ။"},
+{cat:"အချစ်စာသား",title:"ရိုးရိုးလေး ချစ်ခြင်း",body:"ကြီးကျယ်တဲ့ ကတိတွေ မလိုပါဘူး။\nနေ့တိုင်း နားလည်ပေးဖို့၊\nအခက်အခဲရှိချိန် အားပေးဖို့၊\nတစ်ယောက်ကိုတစ်ယောက် လေးစားဖို့ပါပဲ။"},
+{cat:"အလွမ်းကဗျာ",title:"အမှတ်တရ",body:"အချိန်တွေက ရှေ့ကိုသာ ဆက်သွားတယ်\nတချို့အမှတ်တရတွေကတော့\nနှလုံးသားထဲမှာ တိတ်တဆိတ် ကျန်နေတတ်တယ်။\nမေ့ဖို့မဟုတ်ဘဲ\nဖြည်းဖြည်းချင်း လက်ခံတတ်ဖို့ပါ။"},
+{cat:"အလွမ်းကဗျာ",title:"ညတစ်ညရဲ့ အတွေး",body:"တိတ်ဆိတ်တဲ့ ညလေးထဲ\nအတွေးတွေက အဝေးကို လွင့်သွားတယ်။\nမနေ့ကအကြောင်းတွေကို ပြန်သတိရရင်း\nမနက်ဖြန်အတွက် မျှော်လင့်ချက်လေး ထားမိတယ်။"},
+{cat:"မေတ္တာစာ",title:"တန်ဖိုးထားခြင်း",body:"မင်းရဲ့နေ့ရက်တိုင်း အဆင်ပြေပါစေ။\nပင်ပန်းတဲ့အခါ အနားယူဖို့ မမေ့ပါနဲ့။\nကိုယ့်ကိုယ်ကိုလည်း ချစ်ခင်တန်ဖိုးထားပါ။\nမင်းရဲ့ပျော်ရွှင်မှုက အရေးကြီးပါတယ်။"}
+];
+let category="အားလုံး";
+let saved=JSON.parse(localStorage.getItem("unme-favs")||"[]");
+const list=document.getElementById("list"),search=document.getElementById("search");
+function render(){
+ const q=search.value.trim().toLowerCase();
+ const shown=entries.map((e,i)=>({...e,i})).filter(e=>(category==="အားလုံး"|| (category==="သိမ်းထားသည်"?saved.includes(e.i):e.cat===category)) && (e.title+" "+e.body+" "+e.cat).toLowerCase().includes(q));
+ list.innerHTML=shown.length?"":"<div class='empty'>ဒီအမျိုးအစားမှာ စာသားမရှိသေးပါ။ ❤️</div>";
+ shown.forEach(e=>{const card=document.createElement("article");card.className="card";
+ const tag=document.createElement("div");tag.className="tag";tag.textContent=e.cat;
+ const h=document.createElement("h2");h.textContent=e.title;
+ const p=document.createElement("div");p.className="words";p.textContent=e.body;
+ const actions=document.createElement("div");actions.className="actions";
+ const copy=document.createElement("button");copy.className="action primary";copy.textContent="📋 Copy";copy.onclick=async()=>{await navigator.clipboard.writeText(e.title+"\n\n"+e.body);copy.textContent="ကူးပြီးပါပြီ ✓";setTimeout(()=>copy.textContent="📋 Copy",1400)};
+ const share=document.createElement("button");share.className="action";share.textContent="↗ Share";share.onclick=async()=>{const text=e.title+"\n\n"+e.body;if(navigator.share){await navigator.share({title:"ဦးနဲ့မီး",text})}else{await navigator.clipboard.writeText(text);share.textContent="ကူးပြီးပါပြီ ✓"}};
+ const fav=document.createElement("button");fav.className="action";fav.textContent=saved.includes(e.i)?"⭐ သိမ်းထားပြီး":"☆ သိမ်းမယ်";fav.onclick=()=>{saved=saved.includes(e.i)?saved.filter(x=>x!==e.i):[...saved,e.i];localStorage.setItem("unme-favs",JSON.stringify(saved));render()};
+ actions.append(copy,share,fav);card.append(tag,h,p,actions);list.append(card)});
+}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{category=b.dataset.cat;document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("active",x===b));render()});
+search.addEventListener("input",render);render();
+</script>
+</body></html>
